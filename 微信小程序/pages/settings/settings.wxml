@@ -1,0 +1,155 @@
+<view class="settings-page">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="navigateBack">
+      <icon class="back-icon" type="back" size="20"></icon>
+    </view>
+    <view class="nav-title">设置</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 设置内容区 -->
+  <view class="settings-container">
+    <!-- 个人资料 -->
+    <view class="settings-card">
+      <view class="settings-section">
+        <view class="setting-item" bindtap="onEditProfileTap">
+          <view class="setting-left">
+            <view class="setting-icon">
+              <text class="icon">👤</text>
+            </view>
+            <view class="setting-title">个人资料</view>
+          </view>
+          <icon class="arrow-icon" type="chevron-right" size="16" color="#ccc"></icon>
+        </view>
+      </view>
+    </view>
+
+    <!-- 通知设置 -->
+    <view class="settings-card">
+      <view class="settings-section">
+        <view class="setting-item">
+          <view class="setting-left">
+            <view class="setting-icon">
+              <text class="icon">🔔</text>
+            </view>
+            <view class="setting-title">通知设置</view>
+          </view>
+          <switch 
+            class="setting-switch" 
+            checked="{{notificationEnabled}}" 
+            bindchange="onNotificationToggle"
+            color="#4A90E2"
+          ></switch>
+        </view>
+      </view>
+    </view>
+
+    <!-- 界面设置 -->
+    <view class="settings-card">
+      <view class="settings-section">
+        <view class="setting-item">
+          <view class="setting-left">
+            <view class="setting-icon">
+              <text class="icon">🌙</text>
+            </view>
+            <view class="setting-title">深色模式</view>
+          </view>
+          <switch 
+            class="setting-switch" 
+            checked="{{darkModeEnabled}}" 
+            bindchange="onDarkModeToggle"
+            color="#4A90E2"
+          ></switch>
+        </view>
+        
+        <view class="setting-item" bindtap="onFontSizeTap">
+          <view class="setting-left">
+            <view class="setting-icon">
+              <text class="icon">📝</text>
+            </view>
+            <view class="setting-title">字体大小</view>
+          </view>
+          <view class="setting-right">
+            <text class="setting-value">{{fontSizeText}}</text>
+            <icon class="arrow-icon" type="chevron-right" size="16" color="#ccc"></icon>
+          </view>
+        </view>
+        
+        <view class="setting-item" bindtap="onLanguageTap">
+          <view class="setting-left">
+            <view class="setting-icon">
+              <text class="icon">🌐</text>
+            </view>
+            <view class="setting-title">语言设置</view>
+          </view>
+          <view class="setting-right">
+            <text class="setting-value">{{currentLanguage}}</text>
+            <icon class="arrow-icon" type="chevron-right" size="16" color="#ccc"></icon>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 存储管理 -->
+    <view class="settings-card">
+      <view class="settings-section">
+        <view class="setting-item" bindtap="onClearCache">
+          <view class="setting-left">
+            <view class="setting-icon">
+              <text class="icon">🧹</text>
+            </view>
+            <view class="setting-title">清除缓存</view>
+          </view>
+          <view class="setting-right">
+            <text class="setting-value">{{cacheSize}}</text>
+            <icon class="arrow-icon" type="chevron-right" size="16" color="#ccc"></icon>
+          </view>
+        </view>
+        
+        <view class="setting-item" bindtap="onClearChatHistory">
+          <view class="setting-left">
+            <view class="setting-icon">
+              <text class="icon">💬</text>
+            </view>
+            <view class="setting-title">清理聊天记录</view>
+          </view>
+          <icon class="arrow-icon" type="chevron-right" size="16" color="#ccc"></icon>
+        </view>
+      </view>
+    </view>
+
+    <!-- 关于 -->
+    <view class="settings-card">
+      <view class="settings-section">
+        <view class="setting-item" bindtap="onPrivacyTap">
+          <view class="setting-left">
+            <view class="setting-icon">
+              <text class="icon">🔒</text>
+            </view>
+            <view class="setting-title">隐私政策</view>
+          </view>
+          <icon class="arrow-icon" type="chevron-right" size="16" color="#ccc"></icon>
+        </view>
+        
+        <view class="setting-item" bindtap="onAboutTap">
+          <view class="setting-left">
+            <view class="setting-icon">
+              <text class="icon">ℹ️</text>
+            </view>
+            <view class="setting-title">关于我们</view>
+          </view>
+          <view class="setting-right">
+            <text class="setting-value">{{version}}</text>
+            <icon class="arrow-icon" type="chevron-right" size="16" color="#ccc"></icon>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="logout-container">
+      <button class="logout-btn" type="warn" bindtap="onLogout">退出登录</button>
+    </view>
+  </view>
+</view>

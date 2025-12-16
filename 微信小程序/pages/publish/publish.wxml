@@ -1,0 +1,82 @@
+<!--pages/publish/publish.wxml-->
+<view class="container">
+  <!-- 发布表单 -->
+  <view class="publish-form">
+    <!-- 分类选择 -->
+    <view class="form-group">
+      <text class="form-label">选择分类</text>
+      <view class="category-selector">
+        <view 
+          class="category-option {{formData.type === item.type ? 'active' : ''}}"
+          wx:for="{{categories}}"
+          wx:key="type"
+          bindtap="onCategorySelect"
+          data-type="{{item.type}}"
+        >
+          <text class="category-icon">{{item.icon}}</text>
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 标题输入 -->
+    <view class="form-group">
+      <text class="form-label">标题</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入标题（最多30字）" 
+        maxlength="30"
+        value="{{formData.title}}"
+        bindinput="onTitleInput"
+      />
+    </view>
+
+    <!-- 内容输入 -->
+    <view class="form-group">
+      <text class="form-label">内容描述</text>
+      <textarea 
+        class="form-textarea" 
+        placeholder="分享你的经验、心得或感受..." 
+        maxlength="500"
+        value="{{formData.content}}"
+        bindinput="onContentInput"
+        show-confirm-bar="{{false}}"
+      ></textarea>
+      <text class="char-count">{{formData.content.length}}/500</text>
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="form-group">
+      <text class="form-label">添加图片</text>
+      <view class="image-uploader">
+        <view 
+          class="upload-item" 
+          wx:for="{{formData.images}}" 
+          wx:key="*this"
+        >
+          <image class="uploaded-image" src="{{item}}" mode="aspectFill"></image>
+          <view class="delete-btn" bindtap="onDeleteImage" data-index="{{index}}">×</view>
+        </view>
+        <view 
+          class="upload-btn {{formData.images.length >= 9 ? 'disabled' : ''}}" 
+          bindtap="onChooseImage"
+        >
+          <text class="upload-icon">+</text>
+          <text class="upload-text">添加图片</text>
+          <text class="upload-tip">最多9张</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 发布按钮 -->
+    <view class="publish-actions">
+      <button 
+        class="btn-primary publish-btn {{canPublish ? '' : 'disabled'}}" 
+        bindtap="onPublish"
+        disabled="{{!canPublish}}"
+      >
+        发布分享
+      </button>
+    </view>
+  </view>
+</view>

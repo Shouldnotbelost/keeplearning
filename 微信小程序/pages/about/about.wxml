@@ -1,0 +1,44 @@
+<view class="about-page">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="navigateBack">
+      <icon class="back-icon" type="back" size="20"></icon>
+    </view>
+    <view class="nav-title">关于我们</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="about-container">
+    <!-- 应用Logo -->
+    <view class="app-logo">
+      <image src="/assets/images/logo.png" mode="aspectFill"></image>
+    </view>
+
+    <!-- 应用名称 -->
+    <view class="app-name">{{appName}}</view>
+    
+    <!-- 应用描述 -->
+    <view class="app-description">{{description}}</view>
+
+    <!-- 版本信息 -->
+    <view class="version-info">版本 {{version}}</view>
+
+    <!-- 功能特点 -->
+    <view class="features-section">
+      <view class="section-title">功能特点</view>
+      <view class="features-list">
+        <view class="feature-item" wx:for="{{features}}" wx:key="index">
+          <view class="feature-icon">✓</view>
+          <view class="feature-text">{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 版权信息 -->
+    <view class="copyright">
+      <view class="copyright-text">© 2024 生活分享社区</view>
+      <view class="copyright-text">All Rights Reserved</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,72 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input" bindtap="onSearchTap">
+      <text class="search-icon">🔍</text>
+      <text class="search-text">搜索美食、穿搭、美甲...</text>
+    </view>
+  </view>
+
+  <!-- 分享流 -->
+  <scroll-view class="feed-list" scroll-y="true" bindscrolltolower="onReachBottom">
+    <view wx:for="{{posts}}" wx:key="id" class="post-card">
+      <!-- 用户信息 -->
+      <view class="post-header">
+        <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="user-info">
+          <text class="username">{{item.author}}</text>
+          <text class="post-time">{{formatTime(item.timestamp)}}</text>
+        </view>
+      </view>
+
+      <!-- 内容区域 -->
+      <view class="post-content">
+        <text class="post-title">{{item.title}}</text>
+        <text class="post-desc">{{item.content}}</text>
+        
+        <!-- 图片展示 -->
+        <view class="image-grid">
+          <image 
+            wx:for="{{item.images}}" 
+            wx:key="*this" 
+            class="image-item {{item.images.length === 1 ? 'single' : ''}}"
+            src="{{item}}"
+            mode="aspectFill"
+            bindtap="previewImage"
+            data-images="{{item.images}}"
+            data-current="{{item}}"
+          ></image>
+        </view>
+      </view>
+
+      <!-- 操作栏 -->
+      <view class="post-actions">
+        <view class="action-btn {{item.liked ? 'active' : ''}}" bindtap="onLikeTap" data-id="{{item.id}}">
+          <text class="action-icon">❤️</text>
+          <text class="action-count">{{item.likes}}</text>
+        </view>
+        <view class="action-btn" bindtap="onCommentTap" data-id="{{item.id}}">
+          <text class="action-icon">💬</text>
+          <text class="action-count">{{item.comments}}</text>
+        </view>
+        <view class="action-btn" bindtap="onShareTap" data-id="{{item.id}}">
+          <text class="action-icon">📤</text>
+          <text class="action-text">分享</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{posts.length === 0}}">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无分享内容</text>
+      <button class="btn-primary" bindtap="onPublishTap">发布第一条分享</button>
+    </view>
+  </scroll-view>
+</view>

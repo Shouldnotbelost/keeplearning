@@ -1,0 +1,46 @@
+<!--pages/category/category.wxml-->
+<view class="container">
+  <!-- 分类导航 -->
+  <scroll-view class="category-nav" scroll-x="true">
+    <view 
+      class="category-item {{currentCategory === item.type ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="type"
+      bindtap="onCategoryChange"
+      data-type="{{item.type}}"
+    >
+      <text class="category-icon">{{item.icon}}</text>
+      <text class="category-name">{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 分类内容 -->
+  <scroll-view class="category-content" scroll-y="true">
+    <!-- 网格布局展示 -->
+    <view class="grid-container">
+      <view 
+        class="grid-item"
+        wx:for="{{filteredPosts}}"
+        wx:key="id"
+        bindtap="onItemTap"
+        data-id="{{item.id}}"
+      >
+        <image class="item-image" src="{{item.images[0]}}" mode="aspectFill"></image>
+        <view class="item-info">
+          <text class="item-title">{{item.title}}</text>
+          <view class="item-stats">
+            <text class="stat">❤️ {{item.likes}}</text>
+            <text class="stat">💬 {{item.comments}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredPosts.length === 0}}">
+      <text class="empty-icon">📂</text>
+      <text class="empty-text">暂无{{currentCategoryName}}内容</text>
+      <button class="btn-primary" bindtap="onPublishTap">发布第一条分享</button>
+    </view>
+  </scroll-view>
+</view>

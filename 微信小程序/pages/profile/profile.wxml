@@ -1,0 +1,139 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 顶部渐变背景 -->
+  <view class="gradient-bg"></view>
+  
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view wx:if="{{userInfo}}" class="user-info-container">
+      <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      <view class="user-details">
+        <text class="username">{{userInfo.nickName}}</text>
+        <text class="user-bio">分享生活中的美好瞬间</text>
+      </view>
+    </view>
+    <view wx:else class="login-container">
+      <image class="user-avatar" src="/images/avatar/default.png" mode="aspectFill"></image>
+      <button class="login-btn" open-type="getUserInfo" bindtap="onLogin">点击登录</button>
+    </view>
+    
+    <!-- 用户状态标签 -->
+    <view class="user-status">
+      <text class="status-text">活跃时长: {{activeTime}}</text>
+    </view>
+  </view>
+
+  <!-- 数据统计卡片 -->
+  <view class="stats-card">
+    <view class="stat-item" bindtap="onMyPostsTap">
+      <text class="stat-number">{{userStats.posts}}</text>
+      <text class="stat-label">发布</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item" bindtap="onLikedPostsTap">
+      <text class="stat-number">{{userStats.likes}}</text>
+      <text class="stat-label">获赞</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item" bindtap="onMyCommentsTap">
+      <text class="stat-number">{{userStats.comments}}</text>
+      <text class="stat-label">评论</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单卡片组 -->
+  <view class="menu-section">
+    <!-- 个人相关功能 -->
+    <view class="menu-card">
+      <view class="menu-item" bindtap="onMyPostsTap">
+        <view class="menu-icon-container primary">
+          <text class="icon-text">📝</text>
+        </view>
+        <text class="menu-text">我的分享</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="onLikedPostsTap">
+        <view class="menu-icon-container secondary">
+          <text class="icon-text">❤️</text>
+        </view>
+        <text class="menu-text">我的点赞</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="onMyCollectionsTap">
+        <view class="menu-icon-container secondary">
+          <text class="icon-text">⭐</text>
+        </view>
+        <text class="menu-text">我的收藏</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+    
+    <!-- 系统相关功能 -->
+    <view class="menu-card">
+      <view class="menu-item" bindtap="onSettingsTap">
+        <view class="menu-icon-container primary">
+          <text class="icon-text">⚙️</text>
+        </view>
+        <text class="menu-text">设置</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="onAboutTap">
+        <view class="menu-icon-container secondary">
+          <text class="icon-text">ℹ️</text>
+        </view>
+        <text class="menu-text">关于我们</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="onPrivacyTap">
+        <view class="menu-icon-container secondary">
+          <text class="icon-text">🔒</text>
+        </view>
+        <text class="menu-text">隐私政策</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的最新分享卡片 -->
+  <view class="posts-card">
+    <view class="section-header">
+      <text class="section-title">我的最新分享</text>
+      <text class="section-more" bindtap="onMyPostsTap">查看全部 ></text>
+    </view>
+    
+    <view class="posts-content">
+      <view wx:if="{{myPosts.length > 0}}">
+        <view 
+          class="post-item" 
+          wx:for="{{myPosts}}" 
+          wx:for-item="post"
+          wx:key="id"
+          bindtap="onPostTap"
+          data-id="{{post.id}}"
+        >
+          <image class="post-image" src="{{post.images[0] || '/images/avatar/default.png'}}" mode="aspectFill"></image>
+          <view class="post-info">
+            <text class="post-title">{{post.title}}</text>
+            <view class="post-meta">
+              <text class="post-time">{{post.time || '刚刚'}}</text>
+              <view class="post-stats">
+                <text class="stat">❤️ {{post.likes || 0}}</text>
+                <text class="stat">💬 {{post.comments || 0}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-post">
+        <view class="empty-icon">📝</view>
+        <text class="empty-text">还没有分享内容</text>
+        <button class="btn-primary" bindtap="onPublishTap">去发布</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 快速发布按钮 -->
+  <view class="publish-fab" bindtap="onPublishTap">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

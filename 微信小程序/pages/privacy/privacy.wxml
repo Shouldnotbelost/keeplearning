@@ -1,0 +1,70 @@
+<!-- pages/privacy/privacy.wxml -->
+<view class="privacy-page">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="navigateBack">
+      <icon class="back-icon" type="back" size="20"></icon>
+    </view>
+    <view class="nav-title">隐私政策</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 内容区域 -->
+  <scroll-view class="content" scroll-y="true">
+    <!-- 版本信息 -->
+    <view class="version-info">版本：{{version}} | 更新日期：{{updateDate}}</view>
+    
+    <!-- 隐私政策内容卡片 -->
+    <view class="privacy-card">
+      <view class="section">
+        <text class="section-title">1. 信息收集与使用</text>
+        <text class="section-content">
+          我们会收集您在使用我们服务过程中提供的个人信息，包括但不限于：
+        </text>
+        <text class="section-content">
+          • 用户头像和昵称：用于在社区中展示您的身份
+        </text>
+        <text class="section-content">
+          • 位置信息：仅在您授权的情况下用于相关功能
+        </text>
+      </view>
+      
+      <view class="section">
+        <text class="section-title">2. 信息存储与安全</text>
+        <text class="section-content">
+          我们会采取合理的安全措施保护您的个人信息，包括数据加密、访问控制等。我们承诺仅在法律要求或保护用户权益的必要情况下才会使用您的个人信息。
+        </text>
+      </view>
+      
+      <view class="section">
+        <text class="section-title">3. 信息共享</text>
+        <text class="section-content">
+          我们不会将您的个人信息分享给任何第三方，除非获得您的明确许可或法律要求。对于必要的数据处理合作方，我们会与其签订严格的保密协议。
+        </text>
+      </view>
+      
+      <view class="section">
+        <text class="section-title">4. 用户权利</text>
+        <text class="section-content">
+          您有权访问、修改或删除您的个人信息。如您需要行使这些权利，可以通过小程序内的设置功能或联系我们的客服团队。
+        </text>
+      </view>
+      
+      <view class="section">
+        <text class="section-title">5. 未成年人保护</text>
+        <text class="section-content">
+          我们特别关注对未成年人个人信息的保护，如您是18周岁以下的未成年人，请在监护人的指导下使用我们的服务。我们不会主动收集未成年人的个人信息。
+        </text>
+      </view>
+      
+      <view class="section">
+        <text class="section-title">6. 政策更新</text>
+        <text class="section-content">
+          我们可能会不时更新本隐私政策，更新后的政策将在小程序内公布。我们鼓励您定期查看本隐私政策以了解我们如何保护您的信息。
+        </text>
+      </view>
+    </view>
+    
+    <view class="bottom-space"></view>
+  </scroll-view>
+</view>
